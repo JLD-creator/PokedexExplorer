@@ -1,0 +1,177 @@
+
+# 🔴 PokedexExplorer
+
+**PokedexExplorer** es una aplicación web inspirada en la Pokédex del universo Pokémon. Su objetivo es ofrecer una plataforma donde consultar información de Pokémon, explorar sus características y descubrir sus relaciones y posibilidades de combate.
+
+El proyecto está desarrollado con Laravel, PHP, PostgreSQL y Bootstrap 5.
+
+> 🚧 Proyecto en desarrollo.
+
+## ✨ Características previstas
+
+- [x] Estructura inicial del proyecto.
+- [x] Configuración de Laravel y PostgreSQL.
+- [x] Diseño inicial con Bootstrap 5.
+- [x] Modelos y relaciones principales de la base de datos.
+- [ ] Importación de datos desde PokéAPI.
+- [ ] Pokédex completa con buscador y filtros.
+- [ ] Fichas individuales de Pokémon.
+- [ ] Estadísticas, tipos y habilidades.
+- [ ] Movimientos y métodos de aprendizaje.
+- [ ] Árboles y condiciones de evolución.
+- [ ] Tabla de efectividad entre tipos.
+- [ ] Registro e inicio de sesión.
+- [ ] Favoritos y equipos personalizados.
+- [ ] Panel de administración.
+
+## 🛠️ Tecnologías
+
+| Tecnología | Uso |
+|---|---|
+| PHP 8.4 | Lenguaje backend |
+| Laravel 13 | Framework backend |
+| PostgreSQL | Base de datos |
+| HTML5 | Estructura web |
+| CSS3 | Estilos |
+| JavaScript | Interactividad |
+| Bootstrap 5 | Diseño responsive |
+| Vite | Herramienta frontend |
+| PokéAPI | Fuente de datos Pokémon |
+
+## 📋 Requisitos
+
+Para ejecutar el proyecto necesitas:
+
+- PHP 8.4 o superior.
+- Composer.
+- Node.js y npm.
+- PostgreSQL.
+- Git.
+
+## ⚙️ Instalación
+
+Clona el repositorio:
+
+```bash
+git clone https://github.com/TU_USUARIO/PokedexExplorer.git
+```
+
+Accede al proyecto:
+
+```bash
+cd PokedexExplorer
+```
+
+Instala las dependencias de PHP:
+
+```bash
+composer install
+```
+
+Instala las dependencias frontend:
+
+```bash
+npm install
+```
+
+Crea el archivo de configuración:
+
+```bash
+cp .env.example .env
+```
+
+Genera la clave de Laravel:
+
+```bash
+php artisan key:generate
+```
+
+Configura las credenciales de PostgreSQL en el archivo `.env`:
+
+```env
+DB_CONNECTION=pgsql
+DB_HOST=127.0.0.1
+DB_PORT=5432
+DB_DATABASE=pokedex_explorer
+DB_USERNAME=postgres
+DB_PASSWORD=TU_CONTRASEÑA
+```
+
+Ejecuta las migraciones:
+
+```bash
+php artisan migrate
+```
+
+## ▶️ Ejecutar el proyecto
+
+Inicia el servidor de Laravel:
+
+```bash
+php artisan serve
+```
+
+En otra terminal, inicia Vite:
+
+```bash
+npm run dev
+```
+
+Abre la aplicación en:
+
+http://127.0.0.1:8000
+
+## 📁 Estructura del proyecto
+
+```text
+PokedexExplorer/
+├── app/
+│   ├── Http/
+│   ├── Models/
+│   └── Services/
+├── database/
+│   ├── migrations/
+│   └── seeders/
+├── public/
+├── resources/
+│   ├── css/
+│   ├── js/
+│   └── views/
+├── routes/
+├── tests/
+├── .env.example
+├── artisan
+├── composer.json
+├── package.json
+└── README.md
+```
+
+## 🌐 Fuente de datos
+
+Los datos de Pokémon se obtendrán de [PokéAPI](https://pokeapi.co/).
+
+La intención es importar y almacenar los datos necesarios en PostgreSQL para que la aplicación pueda consultarlos desde su propia base de datos.
+
+Documentación: https://pokeapi.co/docs/v2
+
+## 📌 Estado del proyecto
+
+Actualmente se encuentra en una fase inicial de desarrollo.
+
+La estructura de Laravel, la conexión con PostgreSQL, las migraciones y los modelos principales están preparados.
+
+## ⚖️ Aviso legal
+
+PokedexExplorer es un proyecto independiente y no está afiliado, patrocinado ni respaldado por Nintendo, Game Freak o The Pokémon Company.
+
+Pokémon y todos sus nombres, personajes y elementos relacionados son marcas y propiedades de sus respectivos propietarios.
+
+Este proyecto tiene fines educativos y de desarrollo de software.
+
+## 👨‍💻 Autor
+
+Desarrollado como proyecto personal de aprendizaje y desarrollo web.
+
+---
+
+⭐ Si te interesa el proyecto, puedes seguir su evolución en este repositorio.
