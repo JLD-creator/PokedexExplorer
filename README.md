@@ -160,15 +160,24 @@ Actualmente se encuentra en una fase inicial de desarrollo.
 
 La estructura de Laravel, la conexión con PostgreSQL, las migraciones y los modelos principales están preparados.
 
-## ⚖️ Aviso legal
+## 🔒 Licencia y derechos de autor
 
-PokedexExplorer es un proyecto independiente y no está afiliado, patrocinado ni respaldado por Nintendo, Game Freak o The Pokémon Company.
+Copyright (c) 2026 JLD-creator. Todos los derechos reservados.
 
-Pokémon y todos sus nombres, personajes y elementos relacionados son marcas y propiedades de sus respectivos propietarios.
+PokedexExplorer es un proyecto propietario. Su código fuente y los
+materiales originales desarrollados para este proyecto están protegidos
+por derechos de autor.
 
-Este proyecto tiene fines educativos y de desarrollo de software.
+No se permite copiar, modificar, distribuir ni utilizar comercialmente
+este proyecto sin autorización previa y por escrito de su autor.
 
-## 👨‍💻 Autor
+La publicación de este repositorio en GitHub no concede permisos
+de reutilización del código.
+
+Pokémon y todos sus nombres, personajes, imágenes y elementos
+relacionados pertenecen a sus respectivos propietarios.
+
+## 👨‍💻 Autor: JLD-creator
 
 Desarrollado como proyecto personal de aprendizaje y desarrollo web.
 
