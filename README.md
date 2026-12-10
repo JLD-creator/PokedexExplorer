@@ -13,7 +13,7 @@ El proyecto está desarrollado con Laravel, PHP, PostgreSQL y Bootstrap 5.
 - [x] Configuración de Laravel y PostgreSQL.
 - [x] Diseño inicial con Bootstrap 5.
 - [x] Modelos y relaciones principales de la base de datos.
-- [ ] Importación de datos desde PokéAPI.
+- [x] Importación de datos desde PokéAPI.
 - [ ] Pokédex completa con buscador y filtros.
 - [ ] Fichas individuales de Pokémon.
 - [ ] Estadísticas, tipos y habilidades.
