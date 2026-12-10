@@ -13,6 +13,12 @@ return [
     | a conventional file to locate the various service credentials.
     |
     */
+     'pokeapi' => [
+        'base_url' => env(
+            'POKEAPI_BASE_URL',
+            'https://pokeapi.co/api/v2'
+        ),
+    ],
 
     'postmark' => [
         'key' => env('POSTMARK_API_KEY'),
