@@ -1,7 +1,7 @@
 <?php
 
 namespace App\Console\Commands;
-
+use RuntimeException;
 use App\Models\Type;
 use App\Services\PokeApiService;
 use Illuminate\Console\Command;
