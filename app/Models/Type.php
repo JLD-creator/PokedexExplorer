@@ -24,4 +24,21 @@ class Type extends Model
     {
         return $this->hasMany(Move::class);
     }
+
+public function attackingEffectiveness(): HasMany
+{
+    return $this->hasMany(
+        TypeEffectiveness::class,
+        'attacking_type_id'
+    );
+}
+
+public function defendingEffectiveness(): HasMany
+{
+    return $this->hasMany(
+        TypeEffectiveness::class,
+        'defending_type_id'
+    );
+}
+
 }

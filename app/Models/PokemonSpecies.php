@@ -18,6 +18,8 @@ class PokemonSpecies extends Model
         'is_mythical',
         'names',
         'flavor_text_entries',
+        'evolution_chain_id',
+        'evolution_details',
     ];
 
     protected $casts = [
@@ -26,6 +28,7 @@ class PokemonSpecies extends Model
         'is_mythical' => 'boolean',
         'names' => 'array',
         'flavor_text_entries' => 'array',
+        'evolution_details' => 'array',
     ];
 
     public function generation(): BelongsTo

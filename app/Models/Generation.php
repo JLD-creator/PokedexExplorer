@@ -21,4 +21,10 @@ class Generation extends Model
     {
         return $this->hasMany(Pokemon::class);
     }
+
+public function typeEffectivenesses(): HasMany
+{
+    return $this->hasMany(TypeEffectiveness::class);
+}
+
 }
