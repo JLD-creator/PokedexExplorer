@@ -1158,3 +1158,117 @@ footer {
         font-size: 0.95rem;
     }
 }
+
+/* Formularios de autenticación */
+.form-label {
+    color: #f1f1f1;
+    font-weight: 600;
+}
+
+.form-control.search-pokedex {
+    color: #ffffff;
+    background-color: #252525;
+    border: 1px solid #555555;
+}
+
+.form-control.search-pokedex::placeholder {
+    color: #aaaaaa;
+}
+
+.form-control.search-pokedex:focus {
+    color: #ffffff;
+    background-color: #252525;
+    border-color: #dc3545;
+    box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25);
+}
+
+.form-check-label {
+    color: #f1f1f1;
+}
+
+.form-check-input {
+    background-color: #252525;
+    border-color: #777777;
+}
+
+.form-check-input:checked {
+    background-color: #dc3545;
+    border-color: #dc3545;
+}
+
+.auth-card a,
+.pokemon-card a {
+    color: #ff6b81;
+}
+
+.auth-card a:hover,
+.pokemon-card a:hover {
+    color: #ff9aa9;
+}
+
+/* Corrección global de contraste en autenticación */
+.pokemon-card,
+.pokemon-card h1,
+.pokemon-card h2,
+.pokemon-card h3,
+.pokemon-card h4,
+.pokemon-card p,
+.pokemon-card label,
+.pokemon-card span,
+.pokemon-card a,
+.pokemon-card li {
+    color: #f1f1f1;
+}
+
+.pokemon-card .text-muted,
+.pokemon-card .text-muted-pokedex {
+    color: #bdbdbd !important;
+}
+
+.pokemon-card .form-label,
+.pokemon-card .form-check-label {
+    color: #ffffff !important;
+}
+
+.pokemon-card input,
+.pokemon-card input.form-control,
+.pokemon-card input.search-pokedex {
+    color: #ffffff !important;
+    background-color: #252525 !important;
+    border-color: #666666 !important;
+}
+
+.pokemon-card input::placeholder {
+    color: #bdbdbd !important;
+    opacity: 1;
+}
+
+.pokemon-card input:focus {
+    border-color: #dc3545 !important;
+    box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25) !important;
+}
+
+.pokemon-card .form-check-input {
+    background-color: #252525 !important;
+}
+
+.pokemon-card .form-check-input:checked {
+    background-color: #dc3545 !important;
+}
+
+.pokemon-card a {
+    color: #ff8294 !important;
+}
+
+.pokemon-card .alert-danger,
+.pokemon-card .alert-danger li {
+    color: #842029 !important;
+}
+
+.pokemon-card .alert-success {
+    color: #0f5132 !important;
+}
+/* Evita el conflicto entre Tailwind y el menú de Bootstrap */
+.navbar-collapse {
+    visibility: visible !important;
+}

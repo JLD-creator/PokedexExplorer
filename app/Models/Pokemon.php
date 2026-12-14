@@ -70,4 +70,14 @@ class Pokemon extends Model
             )
             ->withTimestamps();
     }
+    public function favoritedBy(): BelongsToMany
+{
+    return $this->belongsToMany(User::class, 'favorites')
+        ->withTimestamps();
+}
+public function collections(): BelongsToMany
+{
+    return $this->belongsToMany(Collection::class, 'collection_pokemon')
+        ->withTimestamps();
+}
 }

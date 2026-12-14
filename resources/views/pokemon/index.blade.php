@@ -12,17 +12,7 @@
 </head>
 <body>
 
-    <nav class="navbar navbar-expand-lg navbar-pokedex">
-        <div class="container">
-            <a class="brand-pokedex fs-4" href="{{ route('home') }}">
-                POKEDEX<span>EXPLORER</span>
-            </a>
-
-            <a href="{{ route('home') }}" class="btn btn-outline-light btn-sm">
-                Inicio
-            </a>
-        </div>
-    </nav>
+    @include('partials.navbar')
 
     <main class="container py-5">
 
@@ -220,6 +210,5 @@
             </small>
         </div>
     </footer>
-
 </body>
 </html>

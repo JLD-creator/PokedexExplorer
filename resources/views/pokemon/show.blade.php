@@ -13,17 +13,7 @@
 </head>
 <body>
 
-    <nav class="navbar navbar-expand-lg navbar-pokedex">
-        <div class="container">
-            <a class="brand-pokedex fs-4" href="{{ route('home') }}">
-                POKEDEX<span>EXPLORER</span>
-            </a>
-
-            <a href="{{ route('pokemon.index') }}" class="btn btn-outline-light btn-sm">
-                Volver a la Pokédex
-            </a>
-        </div>
-    </nav>
+    @include('partials.navbar')
 
     @php
         $name = ucfirst(str_replace('-', ' ', $pokemon->name));
@@ -67,6 +57,84 @@
                     </span>
                 @endforeach
             </div>
+
+            <div class="mt-4">
+                @if (session('success'))
+    <div class="alert alert-success mt-3">
+        {{ session('success') }}
+    </div>
+@endif
+                @auth
+                    @if (auth()->user()->favorites()->whereKey($pokemon->id)->exists())
+                        <form method="POST" action="{{ route('favorites.destroy', $pokemon) }}">
+                            @csrf
+                            @method('DELETE')
+
+                            <button type="submit" class="btn btn-outline-danger">
+                                Quitar de favoritos
+                            </button>
+                        </form>
+                    @else
+                        <form method="POST" action="{{ route('favorites.store', $pokemon) }}">
+                            @csrf
+
+                            <button type="submit" class="btn btn-danger">
+                                Añadir a favoritos
+                            </button>
+                        </form>
+                    @endif
+                @else
+                    <a href="{{ route('login') }}" class="btn btn-danger">
+                        Inicia sesión para guardar en favoritos
+                    </a>
+                @endauth
+            </div>
+            @auth
+    @php
+        $userCollections = auth()->user()->collections()->orderBy('name')->get();
+    @endphp
+
+    @if ($userCollections->isNotEmpty())
+        <form
+            method="POST"
+            action="{{ route('collections.pokemon.add', $userCollections->first()) }}"
+            class="mt-3"
+            id="add-to-collection-form"
+        >
+            @csrf
+               <input type="hidden" name="pokemon_id" value="{{ $pokemon->id }}">
+            <label for="collection_id" class="form-label">
+                Añadir a una colección
+            </label>
+
+            <div class="d-flex flex-wrap gap-2">
+                <select
+                    name="collection_id"
+                    id="collection_id"
+                    class="form-select bg-dark text-light border-secondary"
+                    required
+                    onchange="document.getElementById('add-to-collection-form').action = '{{ url('/colecciones') }}/' + this.value + '/pokemon'"
+                >
+                    @foreach ($userCollections as $collection)
+                        <option value="{{ $collection->id }}">
+                            {{ $collection->name }}
+                        </option>
+                    @endforeach
+                </select>
+
+                <button type="submit" class="btn btn-outline-danger">
+                    Añadir
+                </button>
+            </div>
+        </form>
+    @else
+        <p class="text-secondary mt-3">
+            Todavía no tienes colecciones.
+            <a href="{{ route('collections.create') }}">Crear una colección</a>
+        </p>
+    @endif
+@endauth
+
         </div>
 
         <div class="row g-4">
@@ -251,6 +319,5 @@
             </small>
         </div>
     </footer>
-
 </body>
 </html>

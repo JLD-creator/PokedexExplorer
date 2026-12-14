@@ -41,10 +41,36 @@
                     <a class="nav-link text-white" href="/evoluciones">Evoluciones</a>
                 </li>
             </ul>
+@guest
+    <div class="d-flex gap-2 ms-lg-3 mt-3 mt-lg-0">
+        <a href="{{ route('login') }}" class="btn btn-outline-light">
+            Iniciar sesión
+        </a>
 
-            <a href="/login" class="btn btn-pokedex ms-lg-3">
-                Iniciar sesión
-            </a>
+        <a href="{{ route('register') }}" class="btn btn-pokedex">
+            Registrarse
+        </a>
+    </div>
+@endguest
+
+@auth
+    <div class="d-flex align-items-center gap-3 ms-lg-3 mt-3 mt-lg-0">
+        <span class="text-white">
+            Hola, {{ auth()->user()->name }}
+        </span>
+        <a href="{{ route('dashboard') }}" class="btn btn-outline-light">
+             Mi panel
+        </a>
+
+        <form method="POST" action="{{ route('logout') }}">
+            @csrf
+            <button type="submit" class="btn btn-pokedex">
+                Cerrar sesión
+            </button>
+        </form>
+    </div>
+@endauth
+
         </div>
     </div>
 </nav>
@@ -174,6 +200,5 @@
         </small>
     </div>
 </footer>
-
 </body>
 </html>
