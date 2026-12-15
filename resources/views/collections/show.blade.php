@@ -4,7 +4,6 @@
 
 @section('content')
 <div class="container py-5">
-
     <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
         <div>
             <h1 class="fw-bold">{{ $collection->name }}</h1>
@@ -19,9 +18,15 @@
             @endif
         </div>
 
-        <a href="{{ route('collections.index') }}" class="btn btn-outline-light mt-3 mt-md-0">
-            Volver a mis colecciones
-        </a>
+       @if (auth()->check() && auth()->user()->id === $collection->user_id)
+    <a href="{{ route('collections.index') }}" class="btn btn-danger mt-3 mt-md-0">
+        Volver a mis colecciones
+    </a>
+@else
+    <a href="{{ route('collections.public') }}" class="btn btn-danger mt-3 mt-md-0">
+        Volver a colecciones públicas
+    </a>
+@endif
     </div>
 
     @if (session('success'))
@@ -32,8 +37,16 @@
         <div class="text-center py-5">
             <h2 class="h4">Esta colección está vacía</h2>
             <p class="text-secondary">
-                Busca Pokémon en la Pokédex y añádelos a esta colección.
-            </p>
+                <p class="text-warning">
+    Usuario conectado: {{ auth()->id() ?? 'Invitado' }} |
+    Propietario de colección: {{ $collection->user_id }}
+</p>
+    @if (auth()->id() === $collection->user_id)
+        Busca Pokémon en la Pokédex y añádelos a esta colección.
+    @else
+        Esta colección todavía no contiene Pokémon.
+    @endif
+</p>
             <a href="{{ route('pokemon.index') }}" class="btn btn-danger mt-2">
                 Explorar Pokédex
             </a>
@@ -84,7 +97,7 @@
                             >
                                 Ver ficha
                             </a>
-
+                            @if (auth()->id() === $collection->user_id)
                             <form
                                 method="POST"
                                 action="{{ route('collections.pokemon.remove', [$collection, $pokemon]) }}"
@@ -98,6 +111,7 @@
                                     Quitar
                                 </button>
                             </form>
+                            @endif
                         </div>
                     </div>
                 </div>

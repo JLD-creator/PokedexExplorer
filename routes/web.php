@@ -50,9 +50,6 @@ Route::middleware('auth')->group(function () {
     Route::post('/colecciones', [CollectionController::class, 'store'])
         ->name('collections.store');
 
-    Route::get('/colecciones/{collection}', [CollectionController::class, 'show'])
-        ->name('collections.show');
-
     Route::get('/colecciones/{collection}/editar', [CollectionController::class, 'edit'])
         ->name('collections.edit');
 
@@ -71,3 +68,6 @@ Route::middleware('auth')->group(function () {
         ->name('profile.edit');
 
 });
+// Consulta de colecciones públicas y propias
+Route::get('/colecciones/{collection}', [CollectionController::class, 'show'])
+    ->name('collections.show');

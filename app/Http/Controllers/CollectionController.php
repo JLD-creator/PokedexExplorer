@@ -60,16 +60,16 @@ class CollectionController extends Controller
             ->with('success', 'Colección creada correctamente.');
     }
 
-    /**
-     * Mostrar una colección propia.
-     */
-   public function show(Request $request, Collection $collection): View
+ /**
+ * Mostrar una colección propia o pública.
+ */
+public function show(Request $request, Collection $collection): View
 {
-    $isOwner = $collection->user_id === $request->user()->id;
+    $isOwner = $collection->user_id === $request->user()?->id;
 
     abort_unless($isOwner || $collection->is_public, 404);
 
-    $collection->load('pokemons.types');
+    $collection->load('user', 'pokemons.types');
 
     return view('collections.show', compact('collection'));
 }
