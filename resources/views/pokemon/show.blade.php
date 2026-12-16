@@ -158,7 +158,6 @@
                             Imagen no disponible
                         </div>
                     @endif
-
                     <div class="pokemon-detail-basic-info">
                         <div>
                             <span>Altura</span>
@@ -179,10 +178,8 @@
                             <strong>{{ $pokemon->base_experience ?? '—' }}</strong>
                         </div>
                     </div>
-
                 </section>
             </div>
-
             {{-- Información y estadísticas --}}
             <div class="col-12 col-lg-7">
 
@@ -256,60 +253,134 @@
 
                     @endforeach
                 </section>
+<section class="pokemon-detail-panel">
+    <h2 class="pokemon-section-title">Habilidades</h2>
 
-                <section class="pokemon-detail-panel">
-                    <h2 class="pokemon-section-title">Habilidades</h2>
+    @forelse ($pokemon->abilities->sortBy('pivot.slot') as $ability)
+        @php
+            $spanishName = collect($ability->names ?? [])
+                ->firstWhere('language.name', 'es')['name']
+                ?? collect($ability->names ?? [])
+                    ->firstWhere('language.name', 'es-419')['name']
+                    ?? null;
 
-                    @forelse ($pokemon->abilities->sortBy('pivot.slot') as $ability)
-                        <div class="pokemon-ability-item">
-                            <div>
-                                <strong class="text-capitalize">
-                                    {{ str_replace('-', ' ', $ability->name) }}
-                                </strong>
+            $displayName = $spanishName
+                ?? ucfirst(str_replace('-', ' ', $ability->name));
 
-                                @if ($ability->pivot->is_hidden)
-                                    <span class="pokemon-hidden-ability">
-                                        Habilidad oculta
-                                    </span>
-                                @endif
-                            </div>
+            $spanishEffect = collect($ability->effect_entries ?? [])
+                ->firstWhere('language.name', 'es')['short_effect']
+                ?? null;
+        @endphp
 
-                            <span class="pokemon-ability-slot">
-                                Ranura {{ $ability->pivot->slot }}
-                            </span>
-                        </div>
-                    @empty
-                        <p class="text-muted-pokedex mb-0">
-                            No hay habilidades disponibles.
-                        </p>
-                    @endforelse
-                </section>
+        <div class="pokemon-ability-item">
+            <div>
+                <strong class="text-capitalize">
+                    {{ $displayName }}
+                </strong>
+
+                @if ($ability->pivot->is_hidden)
+                    <span class="pokemon-hidden-ability">
+                        Habilidad oculta
+                    </span>
+                @endif
+                @if ($ability->description)
+    <p class="text-muted-pokedex mb-0 mt-2">
+        {{ $ability->description->short_description }}
+    </p>
+
+    @if ($ability->description->detailed_description)
+        <p class="text-muted-pokedex small mb-0 mt-2">
+            {{ $ability->description->detailed_description }}
+        </p>
+    @endif
+@endif
+
+                @if ($spanishEffect)
+                    <p class="text-muted-pokedex mb-0 mt-1">
+                        {{ $spanishEffect }}
+                    </p>
+                @endif
+            </div>
+
+            <span class="pokemon-ability-slot">
+                Ranura {{ $ability->pivot->slot }}
+            </span>
+        </div>
+    @empty
+        <p class="text-muted-pokedex mb-0">
+            No hay habilidades disponibles.
+        </p>
+    @endforelse
+</section>
+
 
             </div>
         </div>
+        {{-- Descripción de la Pokédex --}}
+@if ($description)
+    <section class="pokemon-detail-panel mt-4">
+        <h2 class="pokemon-section-title mb-3">
+            Descripción de la Pokédex
+        </h2>
+        <div class="d-flex flex-wrap gap-2 mb-3">
+    @if ($pokemon->species?->is_legendary)
+        <span class="badge bg-warning text-dark">Legendario</span>
+    @endif
 
-                {{-- Árbol evolutivo --}}
-        @if (!empty($evolutionTree))
-            <section class="pokemon-detail-panel mt-5">
-                <h2 class="pokemon-section-title mb-4">
-                    Cadena evolutiva
-                </h2>
+    @if ($pokemon->species?->is_mythical)
+        <span class="badge bg-danger">Singular</span>
+    @endif
 
-                <p class="text-muted-pokedex mb-4">
-                    Descubre las evoluciones y las condiciones necesarias
-                    para que este Pokémon evolucione.
-                </p>
+    @if ($pokemon->species?->is_baby)
+        <span class="badge bg-info text-dark">Pokémon bebé</span>
+    @endif
+</div>
+        <p class="text-muted-pokedex mb-0">
+            {{ $description }}
+        </p>
+        @if (!empty($pokemon->cries['latest']) || !empty($pokemon->cries['legacy']))
+    <div class="mt-4">
+        <h3 class="pokemon-section-title mb-2">
+            Grito del Pokémon
+        </h3>
 
-                @include('pokemon.partials.moves', [
-                    'moves' => $moves,
-                    'moveMethodLabels' => $moveMethodLabels,
-                 'moveCategoryLabels' => $moveCategoryLabels
-                ])
-            </section>
-        @endif
+        <audio controls preload="none" class="w-100">
+            <source
+                src="{{ $pokemon->cries['latest'] ?? $pokemon->cries['legacy'] }}"
+                type="audio/ogg"
+            >
+            Tu navegador no puede reproducir este audio.
+        </audio>
+    </div>
+@endif
+    </section>
+@endif
 
-    </main>
+{{-- Árbol evolutivo --}}
+@if (!empty($evolutionTree))
+    <section class="pokemon-detail-panel mt-5">
+        <h2 class="pokemon-section-title mb-4">
+            Cadena evolutiva
+        </h2>
 
+        <p class="text-muted-pokedex mb-4">
+            Descubre las evoluciones y las condiciones necesarias
+            para que este Pokémon evolucione.
+        </p>
+
+        @include('pokemon.partials.evolution-tree', [
+            'evolutionTree' => $evolutionTree
+        ])
+    </section>
+@endif
+
+{{-- Movimientos --}}
+@include('pokemon.partials.moves', [
+    'moves' => $moves,
+    'moveMethodLabels' => $moveMethodLabels,
+    'moveCategoryLabels' => $moveCategoryLabels
+])
+        </main>
     <footer class="py-4 mt-5">
         <div class="container text-center">
             <p class="mb-1">PokedexExplorer © {{ date('Y') }}</p>

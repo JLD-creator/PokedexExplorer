@@ -67,17 +67,25 @@ class PokemonController extends Controller
         EvolutionService $evolutionService
     ) {
         $pokemon->load([
-            'types',
-            'generation',
-            'species',
-            'stats',
-            'abilities',
-        ]);
+    'types',
+    'generation',
+    'species',
+    'stats',
+    'abilities.description',
+]);
 
         // Cadena evolutiva
         $evolutionTree = $pokemon->species
             ? $evolutionService->getEvolutionTree($pokemon->species)
             : [];
+            // Descripción de la Pokédex en español
+$description = collect($pokemon->species?->flavor_text_entries ?? [])
+    ->firstWhere('language.name', 'es')['flavor_text'] ?? null;
+
+// Limpiar saltos de línea y caracteres especiales
+$description = $description
+    ? preg_replace('/[\f\n\r]+/u', ' ', $description)
+    : null;
 
         // Obtener movimientos
         $allMoves = $pokemon->moves()
@@ -149,6 +157,7 @@ class PokemonController extends Controller
 
         return view('pokemon.show', compact(
             'pokemon',
+            'description',
             'evolutionTree',
             'moves',
             'moveMethodLabels',
