@@ -40,4 +40,8 @@ public function collections(): HasMany
 {
     return $this->hasMany(Collection::class);
 }
+public function teams(): HasMany
+{
+    return $this->hasMany(Team::class);
+}
 }

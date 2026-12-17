@@ -6,11 +6,22 @@ use App\Http\Controllers\TypeController;
 use App\Http\Controllers\PokemonController;
 use App\Http\Controllers\FavoriteController;
 use App\Http\Controllers\CollectionController;
+use App\Http\Controllers\TeamController;
 
 
 Route::view('/', 'home')->name('home');
 
-Route::view('/dashboard', 'dashboard')
+Route::get('/dashboard', function () {
+    $user = auth()->user();
+
+    $stats = [
+        'favorites' => $user->favorites()->count(),
+        'collections' => $user->collections()->count(),
+        'teams' => $user->teams()->count(),
+    ];
+
+    return view('dashboard', compact('stats'));
+})
     ->middleware('auth')
     ->name('dashboard');
 
@@ -66,6 +77,33 @@ Route::middleware('auth')->group(function () {
         ->name('collections.pokemon.remove');
     Route::view('/perfil', 'profile.edit')
         ->name('profile.edit');
+            // Gestión de equipos Pokémon
+    Route::get('/equipos', [TeamController::class, 'index'])
+        ->name('teams.index');
+
+    Route::get('/equipos/crear', [TeamController::class, 'create'])
+        ->name('teams.create');
+
+    Route::post('/equipos', [TeamController::class, 'store'])
+        ->name('teams.store');
+
+    Route::get('/equipos/{team}/editar', [TeamController::class, 'edit'])
+        ->name('teams.edit');
+
+    Route::put('/equipos/{team}', [TeamController::class, 'update'])
+        ->name('teams.update');
+
+    Route::delete('/equipos/{team}', [TeamController::class, 'destroy'])
+        ->name('teams.destroy');
+
+    Route::get('/equipos/{team}', [TeamController::class, 'show'])
+        ->name('teams.show');
+
+    Route::post('/equipos/{team}/pokemon', [TeamController::class, 'addPokemon'])
+        ->name('teams.pokemon.add');
+
+    Route::delete('/equipos/{team}/pokemon/{pokemon}', [TeamController::class, 'removePokemon'])
+        ->name('teams.pokemon.remove');
 
 });
 // Consulta de colecciones públicas y propias

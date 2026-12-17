@@ -37,10 +37,6 @@
         <div class="text-center py-5">
             <h2 class="h4">Esta colección está vacía</h2>
             <p class="text-secondary">
-                <p class="text-warning">
-    Usuario conectado: {{ auth()->id() ?? 'Invitado' }} |
-    Propietario de colección: {{ $collection->user_id }}
-</p>
     @if (auth()->id() === $collection->user_id)
         Busca Pokémon en la Pokédex y añádelos a esta colección.
     @else

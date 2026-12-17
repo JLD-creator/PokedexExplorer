@@ -20,9 +20,15 @@ El proyecto está desarrollado con Laravel, PHP, PostgreSQL y Bootstrap 5, utili
 - [x] Información de movimientos y métodos de aprendizaje.
 - [x] Árboles y condiciones de evolución.
 - [x] Tabla de efectividad entre tipos.
-- [ ] Registro e inicio de sesión.
-- [ ] Sistema de Pokémon favoritos.
-- [ ] Creación y gestión de equipos personalizados.
+- [x] Registro e inicio de sesión de usuarios.
+- [x] Gestión del perfil personal.
+- [x] Sistema de Pokémon favoritos.
+- [x] Creación y gestión de colecciones personales.
+- [x] Posibilidad de compartir colecciones públicamente.
+- [x] Creación y gestión de equipos Pokémon personalizados.
+- [x] Límite de 6 Pokémon por equipo.
+- [x] Panel personal con resumen de favoritos, colecciones y equipos.
+- [x] Comprobaciones de seguridad y protección CSRF.
 - [ ] Panel de administración.
 
 ## 🛠️ Tecnologías
@@ -174,11 +180,20 @@ Documentación oficial: https://pokeapi.co/docs/v2
 
 PokedexExplorer se encuentra en desarrollo activo.
 
-Actualmente, la aplicación dispone de una Pokédex funcional con información detallada de Pokémon, incluyendo estadísticas, tipos, habilidades, movimientos y evoluciones.
+La aplicación dispone de una Pokédex funcional con información detallada de Pokémon, incluyendo estadísticas, tipos, habilidades, movimientos y evoluciones. También cuenta con descripciones de habilidades en español y una tabla de efectividad entre tipos para facilitar la consulta de información relacionada con los combates.
 
-También cuenta con descripciones de habilidades en español y una tabla de efectividad entre tipos para facilitar la consulta de información relacionada con los combates.
+Además, se ha completado la implementación de funcionalidades de usuario:
 
-Las próximas etapas estarán centradas en incorporar funcionalidades de usuario, como el registro, el inicio de sesión, los Pokémon favoritos y la creación de equipos personalizados, además de un panel de administración.
+- Registro e inicio de sesión.
+- Gestión del perfil personal.
+- Sistema de favoritos.
+- Creación y gestión de colecciones personales, con opción de hacerlas públicas.
+- Creación y gestión de equipos Pokémon de hasta 6 integrantes.
+- Panel personal con resumen de la actividad del usuario.
+
+La Fase 7, dedicada a las funcionalidades de usuario, seguridad y comprobaciones, está completada.
+
+La siguiente etapa pendiente es el desarrollo del panel de administración.
 
 ## 🔒 Licencia y derechos de autor
 

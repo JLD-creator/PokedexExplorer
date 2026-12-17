@@ -1,4 +1,3 @@
-
 @extends('layouts.app')
 
 @section('title', 'Mi panel | PokedexExplorer')
@@ -16,58 +15,85 @@
         </p>
     </div>
 
-  <div class="row g-4">
+    <div class="row g-4">
 
-    <div class="col-md-4">
-        <div class="card bg-dark border-secondary text-light h-100">
-            <div class="card-body d-flex flex-column">
-                <h2 class="h5 card-title">Mis favoritos</h2>
+        <div class="col-md-6 col-lg-3">
+            <div class="card bg-dark border-secondary text-light h-100">
+                <div class="card-body d-flex flex-column">
+                    <h2 class="h5 card-title">Mis favoritos</h2>
 
-                <p class="text-secondary">
-                    Consulta y administra los Pokémon que has guardado.
-                </p>
+                    <p class="display-5 fw-bold text-danger">
+                        {{ $stats['favorites'] }}
+                    </p>
 
-                <a href="{{ route('favorites.index') }}" class="btn btn-danger mt-auto">
-                    Ver mis favoritos
-                </a>
+                    <p class="text-secondary">
+                        Pokémon guardados en favoritos.
+                    </p>
+
+                    <a href="{{ route('favorites.index') }}" class="btn btn-danger mt-auto">
+                        Ver mis favoritos
+                    </a>
+                </div>
             </div>
         </div>
-    </div>
 
-    <div class="col-md-4">
-        <div class="card bg-dark border-secondary text-light h-100">
-            <div class="card-body d-flex flex-column">
-                <h2 class="h5 card-title">Mis colecciones</h2>
+        <div class="col-md-6 col-lg-3">
+            <div class="card bg-dark border-secondary text-light h-100">
+                <div class="card-body d-flex flex-column">
+                    <h2 class="h5 card-title">Mis colecciones</h2>
 
-                <p class="text-secondary">
-                    Crea colecciones de Pokémon y decide si quieres compartirlas
-                    públicamente o mantenerlas privadas.
-                </p>
+                    <p class="display-5 fw-bold text-danger">
+                        {{ $stats['collections'] }}
+                    </p>
 
-                <a href="{{ route('collections.index') }}" class="btn btn-danger mt-auto">
-                    Ver mis colecciones
-                </a>
+                    <p class="text-secondary">
+                        Colecciones creadas por ti.
+                    </p>
+
+                    <a href="{{ route('collections.index') }}" class="btn btn-danger mt-auto">
+                        Ver mis colecciones
+                    </a>
+                </div>
             </div>
         </div>
-    </div>
 
-    <div class="col-md-4">
-        <div class="card bg-dark border-secondary text-light h-100">
-            <div class="card-body d-flex flex-column">
-                <h2 class="h5 card-title">Mi perfil</h2>
+        <div class="col-md-6 col-lg-3">
+            <div class="card bg-dark border-secondary text-light h-100">
+                <div class="card-body d-flex flex-column">
+                    <h2 class="h5 card-title">Mis equipos Pokémon</h2>
 
-                <p class="text-secondary">
-                    Consulta y actualiza tu nombre y correo electrónico.
-                </p>
+                    <p class="display-5 fw-bold text-danger">
+                        {{ $stats['teams'] }}
+                    </p>
 
-                <a href="{{ route('profile.edit') }}" class="btn btn-danger mt-auto">
-                    Editar mi perfil
-                </a>
+                    <p class="text-secondary">
+                        Equipos creados por ti.
+                    </p>
+
+                    <a href="{{ route('teams.index') }}" class="btn btn-danger mt-auto">
+                        Ver mis equipos
+                    </a>
+                </div>
             </div>
         </div>
-    </div>
 
-</div>
+        <div class="col-md-6 col-lg-3">
+            <div class="card bg-dark border-secondary text-light h-100">
+                <div class="card-body d-flex flex-column">
+                    <h2 class="h5 card-title">Mi perfil</h2>
+
+                    <p class="text-secondary">
+                        Consulta y actualiza tus datos personales.
+                    </p>
+
+                    <a href="{{ route('profile.edit') }}" class="btn btn-danger mt-auto">
+                        Editar mi perfil
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
 
     <div class="pokemon-card mt-5">
         <h4 class="mb-3">Tu cuenta</h4>

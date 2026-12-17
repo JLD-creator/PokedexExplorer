@@ -80,4 +80,10 @@ public function collections(): BelongsToMany
     return $this->belongsToMany(Collection::class, 'collection_pokemon')
         ->withTimestamps();
 }
+public function teams(): BelongsToMany
+{
+    return $this->belongsToMany(Team::class, 'team_pokemon')
+        ->withPivot('position')
+        ->withTimestamps();
+}
 }
