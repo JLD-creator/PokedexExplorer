@@ -1272,3 +1272,21 @@ footer {
 .navbar-collapse {
     visibility: visible !important;
 }
+
+/* Ajustes de formularios del Pokédex */
+
+/* Ajustes del formulario dentro del panel original del Pokédex */
+.pokemon-filters .form-control:disabled {
+    background-color: #252525 !important;
+    color: #ffffff !important;
+    border-color: #555555 !important;
+    opacity: 1;
+}
+
+.pokemon-filters .form-text {
+    color: #bdbdbd !important;
+}
+
+.pokemon-filters .form-label {
+    color: #cbd5e1 !important;
+}

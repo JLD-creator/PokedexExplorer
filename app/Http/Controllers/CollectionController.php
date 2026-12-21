@@ -26,6 +26,7 @@ class CollectionController extends Controller
 {
     $collections = Collection::query()
         ->where('is_public', true)
+        ->where('is_hidden', false)
         ->with('user')
         ->withCount('pokemons')
         ->latest()
@@ -67,7 +68,9 @@ public function show(Request $request, Collection $collection): View
 {
     $isOwner = $collection->user_id === $request->user()?->id;
 
-    abort_unless($isOwner || $collection->is_public, 404);
+    $isVisible = $collection->is_public && !$collection->is_hidden;
+
+    abort_unless($isOwner || $isVisible, 404);
 
     $collection->load('user', 'pokemons.types');
 

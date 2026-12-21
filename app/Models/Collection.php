@@ -13,10 +13,12 @@ class Collection extends Model
         'name',
         'description',
         'is_public',
+        'is_hidden',
     ];
 
     protected $casts = [
         'is_public' => 'boolean',
+        'is_hidden' => 'boolean',
     ];
 
     public function user(): BelongsTo

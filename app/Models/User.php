@@ -19,11 +19,6 @@ class User extends Authenticatable implements MustVerifyEmail
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
-    /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
     protected function casts(): array
     {
         return [
@@ -31,17 +26,44 @@ class User extends Authenticatable implements MustVerifyEmail
             'password' => 'hashed',
         ];
     }
+
+    /**
+     * Comprueba si el usuario es propietario.
+     */
+    public function isOwner(): bool
+    {
+        return $this->role === 'owner';
+    }
+
+    /**
+     * Comprueba si el usuario es administrador.
+     */
+    public function isAdmin(): bool
+    {
+        return $this->role === 'admin';
+    }
+
+    /**
+     * Comprueba si puede acceder a funciones administrativas.
+     */
+    public function isOwnerOrAdmin(): bool
+    {
+        return $this->isOwner() || $this->isAdmin();
+    }
+
     public function favorites(): BelongsToMany
-{
-    return $this->belongsToMany(Pokemon::class, 'favorites')
-        ->withTimestamps();
-}
-public function collections(): HasMany
-{
-    return $this->hasMany(Collection::class);
-}
-public function teams(): HasMany
-{
-    return $this->hasMany(Team::class);
-}
+    {
+        return $this->belongsToMany(Pokemon::class, 'favorites')
+            ->withTimestamps();
+    }
+
+    public function collections(): HasMany
+    {
+        return $this->hasMany(Collection::class);
+    }
+
+    public function teams(): HasMany
+    {
+        return $this->hasMany(Team::class);
+    }
 }

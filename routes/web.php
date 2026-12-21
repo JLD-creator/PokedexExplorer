@@ -7,7 +7,10 @@ use App\Http\Controllers\PokemonController;
 use App\Http\Controllers\FavoriteController;
 use App\Http\Controllers\CollectionController;
 use App\Http\Controllers\TeamController;
-
+use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Admin\PokemonController as AdminPokemonController;
+use App\Http\Controllers\Admin\CollectionController as AdminCollectionController;
 
 Route::view('/', 'home')->name('home');
 
@@ -109,3 +112,37 @@ Route::middleware('auth')->group(function () {
 // Consulta de colecciones públicas y propias
 Route::get('/colecciones/{collection}', [CollectionController::class, 'show'])
     ->name('collections.show');
+// Panel de administración
+Route::middleware(['auth', 'admin'])
+    ->prefix('admin')
+    ->name('admin.')
+    ->group(function () {
+
+        Route::get('/dashboard', [DashboardController::class, 'index'])
+            ->name('dashboard');
+            Route::get('/users', [UserController::class, 'index'])
+    ->name('users.index');
+    Route::patch('/users/{user}/role', [UserController::class, 'updateRole'])
+    ->name('users.update-role');
+
+Route::get('/pokemon', [AdminPokemonController::class, 'index'])
+    ->name('pokemon.index');
+
+Route::get('/pokemon/{pokemon}/edit', [AdminPokemonController::class, 'edit'])
+    ->name('pokemon.edit');
+
+Route::patch('/pokemon/{pokemon}', [AdminPokemonController::class, 'update'])
+    ->name('pokemon.update');
+    Route::get('/collections', [AdminCollectionController::class, 'index'])
+    ->name('collections.index');
+
+Route::patch('/collections/{collection}/hide', [AdminCollectionController::class, 'hide'])
+    ->name('collections.hide');
+
+Route::patch('/collections/{collection}/restore', [AdminCollectionController::class, 'restore'])
+    ->name('collections.restore');
+    Route::get('/activity-logs', [
+    \App\Http\Controllers\Admin\AdminActivityLogController::class,
+    'index'
+])->name('activity-logs.index');
+    });
