@@ -18,9 +18,10 @@ use App\Models\Move;
 class ImportPokedex extends Command
 {
     protected $signature = 'pokedex:import
-                            {--only= : Recurso que se quiere importar}
-                            {--limit= : Limitar el número de registros}
-                            {--dry-run : Simular sin guardar datos}';
+                        {--only= : Recurso que se quiere importar}
+                        {--limit= : Limitar el número de registros}
+                        {--offset=0 : Número de registros que se deben saltar}
+                        {--dry-run : Simular sin guardar datos}';
 
     protected $description = 'Importa datos de PokéAPI a PostgreSQL';
 
@@ -399,23 +400,43 @@ private function importPokemon(
         'generation_id',
     ])->keyBy('pokeapi_id');
 
-    $rows = [];
-    $processed = 0;
+   $rows = [];
+$processed = 0;
+$skipped = 0;
+$offset = (int) $this->option('offset');
 
-    foreach ($pokeApi->paginate('pokemon', 100) as $item) {
+foreach ($pokeApi->paginate('pokemon', 100) as $item) {
+    if ($skipped < $offset) {
+        $skipped++;
+        continue;
+    }
         if ($limit !== null && $processed >= $limit) {
             break;
         }
 
-        $name = $item['name'] ?? null;
+       $name = $item['name'] ?? null;
+$url = $item['url'] ?? null;
 
-        if (!$name) {
-            continue;
-        }
+if (!$name || !$url) {
+    continue;
+}
 
-        $detail = $pokeApi->get('pokemon/' . $name);
+$pokemonApiId = (int) basename(rtrim($url, '/'));
 
-        $speciesUrl = $detail['species']['url'] ?? null;
+if ($pokemonApiId < 1) {
+    continue;
+}
+
+$detail = $pokeApi->get('pokemon/' . $pokemonApiId);
+
+if (!isset($detail['id'])) {
+    $this->error("Respuesta sin ID para el Pokémon: {$name}");
+    $this->line(json_encode($detail, JSON_PRETTY_PRINT));
+
+    return self::FAILURE;
+}
+
+$speciesUrl = $detail['species']['url'] ?? null;
 
         $speciesApiId = $speciesUrl
             ? (int) basename(rtrim($speciesUrl, '/'))

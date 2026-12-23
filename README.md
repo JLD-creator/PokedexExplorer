@@ -29,7 +29,11 @@ El proyecto está desarrollado con Laravel, PHP, PostgreSQL y Bootstrap 5, utili
 - [x] Límite de 6 Pokémon por equipo.
 - [x] Panel personal con resumen de favoritos, colecciones y equipos.
 - [x] Comprobaciones de seguridad y protección CSRF.
-- [ ] Panel de administración.
+- [x] Panel de administración con roles de propietario, administrador y usuario.
+- [x] Gestión administrativa de usuarios y roles.
+- [x] Edición de información de Pokémon desde el panel de administración.
+- [x] Moderación de colecciones públicas.
+- [x] Registro y consulta de actividad administrativa.
 
 ## 🛠️ Tecnologías
 
@@ -54,6 +58,7 @@ Para ejecutar el proyecto necesitas:
 - Node.js y npm.
 - PostgreSQL.
 - Git.
+- Extensiones PHP necesarias para Laravel y PostgreSQL.
 
 ## ⚙️ Instalación
 
@@ -114,13 +119,55 @@ DB_PASSWORD=TU_CONTRASEÑA
 
 Asegúrate de crear previamente la base de datos `pokedex_explorer` en PostgreSQL.
 
+También puedes configurar la dirección de PokéAPI:
+
+```env
+POKEAPI_BASE_URL=https://pokeapi.co/api/v2
+```
+
 ### 8. Ejecutar las migraciones
 
 ```bash
 php artisan migrate
 ```
 
-> Nota: La importación de datos de Pokémon debe realizarse mediante los procesos de importación y seeders correspondientes del proyecto, si todavía no se han ejecutado. Las migraciones por sí solas crean la estructura de la base de datos, pero no importan automáticamente todos los datos de PokéAPI.
+> Importante: las migraciones crean las tablas de la base de datos, pero no importan automáticamente los datos de Pokémon. Para disponer de toda la información de la Pokédex, debes ejecutar el importador incluido en el proyecto.
+
+### 9. Importar los datos de PokéAPI
+
+Ejecuta los siguientes comandos en el orden indicado:
+
+```bash
+php artisan pokedex:import --only=types
+php artisan pokedex:import --only=generations
+php artisan pokedex:import --only=species
+php artisan pokedex:import --only=pokemon
+php artisan pokedex:import --only=abilities
+php artisan pokedex:import --only=stats
+php artisan pokedex:import --only=pokemon-types
+php artisan pokedex:import --only=pokemon-abilities
+php artisan pokedex:import --only=moves
+php artisan pokedex:import --only=pokemon-moves
+```
+
+El importador obtiene la información de PokéAPI y la almacena en PostgreSQL.
+
+**Importación por bloques**
+
+Para importar Pokémon en varios bloques se pueden utilizar las opciones `--limit` y `--offset`.
+
+Por ejemplo:
+
+```bash
+php artisan pokedex:import --only=pokemon --limit=100
+php artisan pokedex:import --only=pokemon --limit=100 --offset=100
+php artisan pokedex:import --only=pokemon --limit=100 --offset=200
+```
+
+- `--limit`: cantidad máxima de registros que se quieren importar.
+- `--offset`: cantidad de registros que se quieren saltar antes de comenzar la importación.
+
+Estas opciones permiten dividir la importación de Pokémon en varios bloques.
 
 ## ▶️ Ejecutar el proyecto
 
@@ -145,6 +192,8 @@ http://127.0.0.1:8000
 ```text
 PokedexExplorer/
 ├── app/
+│   ├── Console/
+│   │   └── Commands/
 │   ├── Http/
 │   │   └── Controllers/
 │   ├── Models/
@@ -182,7 +231,7 @@ PokedexExplorer se encuentra en desarrollo activo.
 
 La aplicación dispone de una Pokédex funcional con información detallada de Pokémon, incluyendo estadísticas, tipos, habilidades, movimientos y evoluciones. También cuenta con descripciones de habilidades en español y una tabla de efectividad entre tipos para facilitar la consulta de información relacionada con los combates.
 
-Además, se ha completado la implementación de funcionalidades de usuario:
+Además, se han completado las funcionalidades de usuario:
 
 - Registro e inicio de sesión.
 - Gestión del perfil personal.
@@ -191,9 +240,17 @@ Además, se ha completado la implementación de funcionalidades de usuario:
 - Creación y gestión de equipos Pokémon de hasta 6 integrantes.
 - Panel personal con resumen de la actividad del usuario.
 
-La Fase 7, dedicada a las funcionalidades de usuario, seguridad y comprobaciones, está completada.
+También se ha completado el panel de administración, que incluye:
 
-La siguiente etapa pendiente es el desarrollo del panel de administración.
+- Gestión de usuarios y roles.
+- Protección de las cuentas de propietario y administrador.
+- Edición de información del catálogo Pokémon.
+- Moderación de colecciones públicas.
+- Registro de actividad administrativa.
+
+Las fases 7 y 8, dedicadas a las funcionalidades de usuario, seguridad y administración, están completadas.
+
+La siguiente etapa del proyecto estará dedicada a nuevas herramientas para consultar, comparar y utilizar la información Pokémon.
 
 ## 🔒 Licencia y derechos de autor
 
