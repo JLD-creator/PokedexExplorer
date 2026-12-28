@@ -58,6 +58,22 @@ class TypeController extends Controller
         $result = null;
         $stab = null;
         $finalMultiplier = null;
+        $defensiveSummary = null;
+
+        // Calcular el resumen defensivo del Pokémon seleccionado.
+        if ($selectedDefender && $selectedGeneration) {
+            $defendingTypes = $selectedDefender->types
+                ->pluck('id')
+                ->map(fn ($id) => (int) $id)
+                ->all();
+
+            if (!empty($defendingTypes)) {
+                $defensiveSummary = $effectivenessService->defensiveSummary(
+                    $defendingTypes,
+                    (int) $selectedGeneration
+                );
+            }
+        }
 
         $hasResult = $selectedAttacker
             && $selectedDefender
@@ -104,44 +120,46 @@ class TypeController extends Controller
             'result',
             'stab',
             'finalMultiplier',
-            'hasResult'
+            'hasResult',
+            'defensiveSummary'
         ));
     }
+
     public function show(Request $request, Type $type)
-{
-    $validated = $request->validate([
-        'generation' => [
-            'nullable',
-            'integer',
-            'exists:generations,id',
-        ],
-    ]);
+    {
+        $validated = $request->validate([
+            'generation' => [
+                'nullable',
+                'integer',
+                'exists:generations,id',
+            ],
+        ]);
 
-    $generations = Generation::orderBy('pokeapi_id')->get();
+        $generations = Generation::orderBy('pokeapi_id')->get();
 
-    $selectedGeneration = $validated['generation']
-        ?? Generation::where('pokeapi_id', 9)->value('id');
+        $selectedGeneration = $validated['generation']
+            ?? Generation::where('pokeapi_id', 9)->value('id');
 
-    $offensive = $type->attackingEffectiveness()
-        ->with('defendingType:id,name,slug')
-        ->where('generation_id', $selectedGeneration)
-        ->get()
-        ->sortBy(fn ($item) => $item->defendingType->name)
-        ->groupBy(fn ($item) => (float) $item->multiplier);
+        $offensive = $type->attackingEffectiveness()
+            ->with('defendingType:id,name,slug')
+            ->where('generation_id', $selectedGeneration)
+            ->get()
+            ->sortBy(fn ($item) => $item->defendingType->name)
+            ->groupBy(fn ($item) => (float) $item->multiplier);
 
-    $defensive = $type->defendingEffectiveness()
-        ->with('attackingType:id,name,slug')
-        ->where('generation_id', $selectedGeneration)
-        ->get()
-        ->sortBy(fn ($item) => $item->attackingType->name)
-        ->groupBy(fn ($item) => (float) $item->multiplier);
+        $defensive = $type->defendingEffectiveness()
+            ->with('attackingType:id,name,slug')
+            ->where('generation_id', $selectedGeneration)
+            ->get()
+            ->sortBy(fn ($item) => $item->attackingType->name)
+            ->groupBy(fn ($item) => (float) $item->multiplier);
 
-    return view('types.show', compact(
-        'type',
-        'generations',
-        'selectedGeneration',
-        'offensive',
-        'defensive'
-    ));
-}
+        return view('types.show', compact(
+            'type',
+            'generations',
+            'selectedGeneration',
+            'offensive',
+            'defensive'
+        ));
+    }
 }

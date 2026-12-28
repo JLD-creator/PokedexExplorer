@@ -11,6 +11,9 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\PokemonController as AdminPokemonController;
 use App\Http\Controllers\Admin\CollectionController as AdminCollectionController;
+use App\Http\Controllers\PokemonCompareController;
+use App\Http\Controllers\PokemonCaptureController;
+use App\Http\Controllers\BattleSimulatorController;
 
 Route::view('/', 'home')->name('home');
 
@@ -30,6 +33,8 @@ Route::get('/dashboard', function () {
 
 Route::get('/pokedex', [PokemonController::class, 'index'])
     ->name('pokemon.index');
+Route::get('/comparador', [PokemonCompareController::class, 'index'])
+    ->name('pokemon.compare');
 
 Route::get('/pokemon/{pokemon:slug}', [PokemonController::class, 'show'])
     ->name('pokemon.show');
@@ -107,8 +112,23 @@ Route::middleware('auth')->group(function () {
 
     Route::delete('/equipos/{team}/pokemon/{pokemon}', [TeamController::class, 'removePokemon'])
         ->name('teams.pokemon.remove');
+// Pokédex personal
+    Route::get('/mi-pokedex', [PokemonCaptureController::class, 'index'])
+        ->name('captures.index');
 
+    Route::post('/pokemon/{pokemon:slug}/captura', [PokemonCaptureController::class, 'store'])
+        ->name('captures.store');
+
+    Route::delete('/pokemon/{pokemon:slug}/captura', [PokemonCaptureController::class, 'destroy'])
+        ->name('captures.destroy');
+            // Simulador de combates
+    Route::get('/simulador-combate', [BattleSimulatorController::class, 'index'])
+        ->name('battle.index');
+
+    Route::post('/simulador-combate/turno', [BattleSimulatorController::class, 'playTurn'])
+        ->name('battle.turn');
 });
+    
 // Consulta de colecciones públicas y propias
 Route::get('/colecciones/{collection}', [CollectionController::class, 'show'])
     ->name('collections.show');

@@ -86,4 +86,8 @@ public function teams(): BelongsToMany
         ->withPivot('position')
         ->withTimestamps();
 }
+public function captures(): HasMany
+{
+    return $this->hasMany(PokemonCapture::class);
+}
 }

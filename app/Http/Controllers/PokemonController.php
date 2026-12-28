@@ -73,6 +73,11 @@ class PokemonController extends Controller
     'stats',
     'abilities.description',
 ]);
+// Captura del usuario actual, si existe
+$capture = auth()->user()
+    ?->captures()
+    ->where('pokemon_id', $pokemon->id)
+    ->first();
 
         // Cadena evolutiva
         $evolutionTree = $pokemon->species
@@ -161,7 +166,8 @@ $description = $description
             'evolutionTree',
             'moves',
             'moveMethodLabels',
-            'moveCategoryLabels'
+            'moveCategoryLabels',
+            'capture'
         ));
     }
 }

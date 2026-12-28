@@ -89,6 +89,82 @@
                     </a>
                 @endauth
             </div>
+                        {{-- Pokédex personal --}}
+            @auth
+                <div class="card bg-dark border-secondary text-light mt-3">
+                    <div class="card-body">
+                        <h2 class="h5 mb-3">Mi Pokédex personal</h2>
+
+                        @if ($capture)
+                            <div class="alert alert-success">
+                                Este Pokémon está registrado como capturado.
+                            </div>
+                        @else
+                            <p class="text-secondary">
+                                ¿Has capturado este Pokémon? Regístralo aquí.
+                            </p>
+                        @endif
+
+                        <form method="POST" action="{{ route('captures.store', $pokemon) }}">
+                            @csrf
+
+                            <div class="mb-3">
+                                <label for="captured_at" class="form-label">
+                                    Fecha de captura
+                                </label>
+
+                                <input
+                                    type="date"
+                                    name="captured_at"
+                                    id="captured_at"
+                                    class="form-control bg-dark text-light border-secondary"
+                                    value="{{ old('captured_at', $capture?->captured_at?->format('Y-m-d')) }}"
+                                >
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="notes" class="form-label">
+                                    Notas personales
+                                </label>
+
+                                <textarea
+                                    name="notes"
+                                    id="notes"
+                                    rows="3"
+                                    maxlength="2000"
+                                    class="form-control bg-dark text-light border-secondary"
+                                    placeholder="Por ejemplo: dónde lo capturaste, nivel, naturaleza..."
+                                >{{ old('notes', $capture?->notes) }}</textarea>
+                            </div>
+
+                            <button type="submit" class="btn btn-success">
+                                {{ $capture ? 'Actualizar captura' : 'Marcar como capturado' }}
+                            </button>
+                        </form>
+
+                        @if ($capture)
+                            <form
+                                method="POST"
+                                action="{{ route('captures.destroy', $pokemon) }}"
+                                class="mt-2"
+                                onsubmit="return confirm('¿Quieres quitar este Pokémon de tu Pokédex personal?')"
+                            >
+                                @csrf
+                                @method('DELETE')
+
+                                <button type="submit" class="btn btn-outline-danger btn-sm">
+                                    Quitar de mi Pokédex
+                                </button>
+                            </form>
+                        @endif
+                    </div>
+                </div>
+            @else
+                <p class="text-secondary mt-3">
+                    <a href="{{ route('login') }}">Inicia sesión</a>
+                    para registrar este Pokémon en tu Pokédex personal.
+                </p>
+            @endauth
             @auth
     @php
         $userCollections = auth()->user()->collections()->orderBy('name')->get();

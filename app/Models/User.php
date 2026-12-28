@@ -66,4 +66,8 @@ class User extends Authenticatable implements MustVerifyEmail
     {
         return $this->hasMany(Team::class);
     }
+    public function captures(): HasMany
+{
+    return $this->hasMany(PokemonCapture::class);
+}
 }

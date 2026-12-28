@@ -341,6 +341,100 @@
 
     @endif
 
+    {{-- RESUMEN DEFENSIVO --}}
+    @if($defensiveSummary !== null)
+
+        <div class="card bg-dark border-secondary shadow-lg mt-4">
+            <div class="card-body p-4">
+
+                <h2 class="h3 text-center mb-2">
+                    Resumen defensivo
+                </h2>
+
+                <p class="text-secondary text-center mb-4">
+                    Efectividad de los ataques contra
+                    {{ $selectedDefender->name }}
+                    según sus tipos y la generación seleccionada.
+                </p>
+
+                @php
+                    $defensiveGroups = [
+                        'weaknesses' => [
+                            'title' => 'Debilidades',
+                            'description' => 'Ataques que hacen más daño.',
+                            'color' => 'text-danger',
+                        ],
+                        'resistances' => [
+                            'title' => 'Resistencias',
+                            'description' => 'Ataques que hacen menos daño.',
+                            'color' => 'text-info',
+                        ],
+                        'immunities' => [
+                            'title' => 'Inmunidades',
+                            'description' => 'Ataques que no hacen daño.',
+                            'color' => 'text-secondary',
+                        ],
+                        'normal' => [
+                            'title' => 'Daño normal',
+                            'description' => 'Ataques con efectividad neutra.',
+                            'color' => 'text-light',
+                        ],
+                    ];
+                @endphp
+
+                <div class="row g-4">
+
+                    @foreach($defensiveGroups as $key => $group)
+
+                        <div class="col-md-6">
+
+                            <div class="border border-secondary rounded p-3 h-100">
+
+                                <h3 class="h5 {{ $group['color'] }} mb-1">
+                                    {{ $group['title'] }}
+                                </h3>
+
+                                <p class="text-secondary small mb-3">
+                                    {{ $group['description'] }}
+                                </p>
+
+                                @if(count($defensiveSummary[$key]) > 0)
+
+                                    <div class="d-flex flex-wrap gap-2">
+
+                                        @foreach($defensiveSummary[$key] as $entry)
+
+                                            <span class="badge bg-secondary fs-6">
+                                                {{ ucfirst($entry['type']->name) }}
+                                                ·
+                                                ×{{ rtrim(rtrim(number_format($entry['multiplier'], 2, '.', ''), '0'), '.') }}
+                                            </span>
+
+                                        @endforeach
+
+                                    </div>
+
+                                @else
+
+                                    <p class="text-secondary small mb-0">
+                                        No hay tipos en esta categoría.
+                                    </p>
+
+                                @endif
+
+                            </div>
+
+                        </div>
+
+                    @endforeach
+
+                </div>
+
+            </div>
+        </div>
+
+    @endif
+
 </section>
 
 </div>
